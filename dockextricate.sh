@@ -116,7 +116,7 @@ check_Gateway_connect() {
 }
 
 check_container_ports() {
-    ports=(80 443 22 8080 8000 3306 5432 6379 27017)
+    ports=(80 443 22 8080 2735 3306 5432 6379 27017)
     for port in "${ports[@]}"; do
         output=$(timeout 3 bash -c ">/dev/tcp/$myip/$port" 2>/dev/null && echo "open" || echo "closed")
         if [ "$output" = "open" ]; then
